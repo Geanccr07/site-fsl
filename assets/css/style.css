@@ -17,7 +17,7 @@ html {
   --orange-main: #FF7B00;
   --orange-deep: #FF5900;
   --teal-deep: #1F4E5F;
-  
+
   /* Neutros Premium */
   --black: #0B0B0B;
   --white: #FFFFFF;
@@ -26,14 +26,18 @@ html {
   --gray-light-bg: #F9FAFB;
   --cream: #FFF4EA;
   --border-light: #E5E7EB;
-  
+
   /* Opacidades e Suportes */
   --orange-soft: rgba(255, 123, 0, 0.1);
   --teal-soft: rgba(31, 78, 95, 0.1);
 }
 
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+}
+
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   color: var(--black);
   line-height: 1.6;
   background-color: var(--white);
@@ -105,7 +109,7 @@ body {
 }
 
 /* ==========================================================================
-   3. HEADER & NAVBAR 
+   3. HEADER & NAVBAR
    ========================================================================== */
 header {
   background: rgba(255, 255, 255, 0.85);
@@ -206,7 +210,7 @@ header a.active {
   background: none;
   border: 0;
   padding: 0.4rem 0;
-  font: 500 0.95rem 'Poppins', sans-serif;
+  font: 500 0.95rem 'Rethink Sans', sans-serif;
   color: var(--black);
   cursor: pointer;
 }
@@ -369,7 +373,7 @@ header .header-logo::after {
 
 .hero h1 {
   font-size: 3rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   color: var(--black);
   letter-spacing: -0.03em;
@@ -455,7 +459,7 @@ form label {
   font-weight: 500;
   margin-top: 1.2rem;
   color: var(--gray-text);
-  text-align: left; 
+  text-align: left;
 }
 
 form input,
@@ -562,7 +566,7 @@ form button:hover {
 
 .section h2 {
   font-size: 2.4rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--black);
   letter-spacing: -0.02em;
   margin-bottom: 1rem;
@@ -589,7 +593,7 @@ form button:hover {
 /* Ajuste de título para Mobile */
 @media (max-width: 768px) {
   .section h2 {
-    font-size: 1.8rem; 
+    font-size: 1.8rem;
   }
 }
 
@@ -941,58 +945,58 @@ form button:hover {
 .audience-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem 2rem; 
+  gap: 2.5rem 2rem;
 }
 
 .audience-card {
-  background: transparent; 
+  background: transparent;
   border-radius: 0;
   padding: 1rem;
-  text-align: left; 
-  box-shadow: none; 
+  text-align: left;
+  box-shadow: none;
   border: none;
   display: flex;
   flex-direction: column;
-  align-items: flex-start; 
+  align-items: flex-start;
   transition: transform 0.25s ease;
 }
 
 .audience-card:hover {
-  transform: translateX(4px); 
+  transform: translateX(4px);
 }
 
 .audience-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.8rem; 
+  font-size: 1.8rem;
   margin-bottom: 1rem;
   height: auto;
   width: auto;
-  background: none; 
+  background: none;
   border-radius: 0;
 }
 
 .audience-card p {
-  font-size: 1.05rem; 
+  font-size: 1.05rem;
   line-height: 1.6;
   color: var(--gray-text);
-  font-weight: 500; 
+  font-weight: 500;
 }
 
 @media (max-width: 992px) {
-  .audience-grid { 
-    grid-template-columns: 1fr; 
+  .audience-grid {
+    grid-template-columns: 1fr;
     gap: 1.5rem;
   }
-  
+
   .audience-card {
     padding: 0.5rem 1rem;
   }
 }
 
 /* ==========================================================================
-   10. SEÇÃO: DEPOIMENTOS 
+   10. SEÇÃO: DEPOIMENTOS
    ========================================================================== */
 .section.testimonials {
   background-color: var(--white);
@@ -1101,7 +1105,7 @@ form button:hover {
 }
 
 .carousel-btn {
-  position: absolute; 
+  position: absolute;
   top: 50%;
   transform: translateY(-50%);
   background: var(--teal-deep);
@@ -1112,7 +1116,7 @@ form button:hover {
   border-radius: 50%;
   font-size: 24px;
   cursor: pointer;
-  z-index: 20; 
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1136,7 +1140,7 @@ form button:hover {
 }
 
 /* ==========================================================================
-   11. SEÇÃO: QUEM ESTÁ AO SEU LADO 
+   11. SEÇÃO: QUEM ESTÁ AO SEU LADO
    ========================================================================== */
 .mentors {
   background: var(--gray-light-bg);
@@ -1371,7 +1375,7 @@ form button:hover {
 .mentor-modal-topo h3 {
   margin: 0;
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--black);
 }
 
@@ -1437,7 +1441,7 @@ form button:hover {
    12. PÁGINAS INTERNAS
    ========================================================================== */
 .page-content { padding: 5rem 1.5rem; }
-.page-content h1 { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.page-content h1 { font-size: 2.6rem; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
 .page-content p { margin-top: 1.2rem; color: var(--gray-text); font-size: 1.1rem; }
 
 /* Responsividade do h1 alinhada com o .hero da home, pra manter o mesmo tamanho no mobile */
@@ -1491,7 +1495,7 @@ form button:hover {
 
 .smart-cv h1 {
   font-size: 2.75rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: #111827;
   margin-top: 0;
@@ -1660,7 +1664,7 @@ form button:hover {
 
 .consent-check a:hover {
   text-decoration: underline;
-}    
+}
 
 /* Dica de cópia da vaga (mobile) */
 .mobile-tip {
@@ -1699,7 +1703,6 @@ form button:hover {
 @media (max-width: 640px) {
   .mobile-tip { display: block; }
 }
-
 
 /* ==========================================================================
    14. ANIMAÇÕES DE ENTRADA
@@ -2186,7 +2189,7 @@ form button:hover {
 
 .story-chapter-body h3 {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--black);
   margin-bottom: 0.7rem;
 }
@@ -2314,14 +2317,14 @@ form button:hover {
 
 .team-row h3 {
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--black);
   margin-bottom: 0.3rem;
 }
 
 .team-row h4 {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--orange-deep);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -2381,9 +2384,11 @@ form button:hover {
 
 .cta-partner p {
   color: var(--white);
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   max-width: 820px;
   margin: 0 auto 2.2rem;
   overflow-wrap: break-word;
@@ -2399,7 +2404,7 @@ form button:hover {
     border-radius: 20px;
   }
   .cta-partner p {
-    font-size: 1.25rem;
+    font-size: 1.6rem;
   }
 }
 
@@ -2617,7 +2622,7 @@ form button:hover {
   padding: 2.5rem 2rem 1.75rem;
   background: var(--white);
   color: var(--black);
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   text-align: center;
   box-shadow: 0 30px 60px rgba(11, 11, 11, 0.25);
 }
@@ -2708,166 +2713,6 @@ form button:hover {
   background: var(--white);
 }
 
-.page-recrutadores .recrutadores-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  text-align: center;
-  padding-top: 7rem;
-  padding-bottom: 7rem;
-}
-
-.recrutadores-hero h1 {
-  font-size: 3.3rem;
-  max-width: 28ch;
-}
-
-.recrutadores-hero .highlight {
-  font-weight: inherit;
-}
-
-.recrutadores-hero p {
-  margin: 1.5rem auto 0;
-  font-size: 1.2rem;
-  max-width: none;
-}
-
-.recrutadores-hero .btn-primary {
-  margin-top: 2.5rem;
-  font-size: 1.05rem;
-}
-
-.recrutadores-grifo {
-  position: relative;
-  white-space: nowrap;
-}
-
-.recrutadores-grifo svg {
-  position: absolute;
-  left: -2%;
-  bottom: -0.28em;
-  width: 104%;
-  height: 0.4em;
-  fill: none;
-  stroke: var(--orange-main);
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-
-.recrutadores-fatos {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem 1.75rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  color: var(--gray-text);
-  font-size: 0.95rem;
-}
-
-.recrutadores-fatos li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.recrutadores-fatos svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: var(--orange-deep);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@media (max-width: 992px) {
-  .recrutadores-hero h1 {
-    font-size: 2.8rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .page-recrutadores .recrutadores-hero {
-    padding-top: 4.5rem;
-    padding-bottom: 4.5rem;
-  }
-
-  .recrutadores-hero h1 {
-    font-size: 2.1rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .recrutadores-hero h1 {
-    font-size: 1.75rem;
-    line-height: 1.2;
-  }
-
-  .recrutadores-hero p {
-    font-size: 1rem;
-  }
-}
-
-.page-recrutadores .section {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-}
-
-.page-recrutadores .section h2 {
-  margin-bottom: 2.5rem;
-  text-wrap: balance;
-}
-
-.recrutadores-telas {
-  background: #121416;
-}
-
-.page-recrutadores .recrutadores-telas h2 {
-  color: var(--white);
-}
-
-.recrutadores-telas .recrutadores-dica {
-  color: #A0A6AE;
-}
-
-.recrutadores-publico-sec {
-  background: #121416;
-}
-
-.recrutadores-publico-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
-  gap: 4rem;
-  align-items: center;
-}
-
-.page-recrutadores .recrutadores-publico-sec h2 {
-  color: var(--white);
-  margin-bottom: 0;
-}
-
-.recrutadores-final {
-  text-align: center;
-  background: #121416;
-}
-
-.page-recrutadores .recrutadores-final h2 {
-  color: var(--white);
-  margin-bottom: 2rem;
-}
-
-.page-recrutadores .recrutadores-telas h2 {
-  margin-bottom: 0.5rem;
-}
-
-.recrutadores-dica {
-  color: var(--gray-text);
-  margin-bottom: 3rem;
-}
-
 .recrutadores-passos {
   list-style: none;
   padding: 0;
@@ -2897,80 +2742,6 @@ form button:hover {
 .recrutadores-passos strong {
   color: var(--black);
   font-weight: 600;
-}
-
-.recrutadores-publico {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.recrutadores-publico > div {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 2.5rem;
-  align-items: baseline;
-  padding: 2rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.recrutadores-publico h3 {
-  color: var(--white);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-}
-
-.recrutadores-publico p {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-
-.recrutadores-creme {
-  background: #FFF4EA;
-}
-
-.recrutadores-quem {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 5rem;
-  align-items: center;
-}
-
-.page-recrutadores .recrutadores-quem h2 {
-  margin-bottom: 1.25rem;
-}
-
-.recrutadores-quem > div > p {
-  font-size: 1.2rem;
-  line-height: 1.6;
-  color: var(--gray-text);
-  max-width: 42ch;
-}
-
-.recrutadores-quem-foto {
-  position: relative;
-  max-width: 420px;
-  margin-left: auto;
-  margin-top: 24px;
-}
-
-.recrutadores-quem-foto::before {
-  content: "";
-  position: absolute;
-  top: -24px;
-  right: -24px;
-  width: 85%;
-  height: 85%;
-  background: var(--orange-main);
-}
-
-.recrutadores-quem-foto img {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 8px solid var(--white);
 }
 
 .page-recrutadores .recrutadores-faq-titulo {
@@ -3029,40 +2800,11 @@ form button:hover {
 }
 
 @media (max-width: 900px) {
-  .recrutadores-quem {
-    grid-template-columns: 1fr;
-    gap: 3.5rem;
-  }
-
-  .recrutadores-quem-foto {
-    margin: 24px auto 0;
-    max-width: calc(100% - 24px);
-  }
 
   .recrutadores-passos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .recrutadores-publico-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .page-recrutadores .section {
-    padding-top: 3.5rem;
-    padding-bottom: 3.5rem;
-  }
-
-  .page-recrutadores .section h2 {
-    font-size: 1.8rem;
-    margin-bottom: 2rem;
-  }
-
-  .recrutadores-dica {
-    margin-bottom: 2rem;
-  }
 }
 
 @media (max-width: 576px) {
@@ -3071,194 +2813,4 @@ form button:hover {
     gap: 2rem;
   }
 
-  .recrutadores-publico > div {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-    padding: 1.5rem 0;
-  }
-
-  .recrutadores-publico h3 {
-    font-size: 1.25rem;
-  }
-
-
-}
-
-.painel-colagem {
-  position: relative;
-  aspect-ratio: 1092 / 600;
-  margin-top: 1rem;
-}
-
-.pc-peca {
-  position: absolute;
-  height: auto;
-  border-radius: 10px;
-  border: 1px solid #33383e;
-  background: #16191c;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-}
-
-.pc-publicar {
-  left: 0.00%;
-  top: 5.00%;
-  width: 24.73%;
-}
-
-.pc-links {
-  left: 21.06%;
-  top: 0.00%;
-  width: 30.22%;
-}
-
-.pc-candidatos {
-  left: 27.47%;
-  top: 40.00%;
-  width: 43.04%;
-}
-
-.pc-origens {
-  left: 68.86%;
-  top: 6.67%;
-  width: 31.14%;
-}
-
-.pc-funil {
-  left: 70.70%;
-  top: 45.00%;
-  width: 27.47%;
-}
-
-.pc-candidatos {
-  z-index: 1;
-}
-
-.pc-selo {
-  position: absolute;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 6px 14px 6px 6px;
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--black);
-  font-size: 0.9rem;
-  font-weight: 600;
-  white-space: nowrap;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-}
-
-.pc-selo > span {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--white);
-  flex: none;
-}
-
-.pc-selo svg {
-  width: 17px;
-  height: 17px;
-}
-
-.pc-selo-link {
-  left: 38.5%;
-  top: -3%;
-}
-
-.pc-selo-link > span {
-  background: var(--teal-deep);
-}
-
-.pc-selo-zap {
-  left: 47.6%;
-  top: 35.8%;
-}
-
-.pc-selo-zap > span {
-  background: #25D366;
-}
-
-.pc-selo-met {
-  right: 3.7%;
-  top: 40.8%;
-}
-
-.pc-selo-met > span {
-  background: var(--orange-deep);
-}
-
-@media (max-width: 860px) {
-  .painel-colagem {
-    aspect-ratio: 366 / 700;
-    max-width: 460px;
-    margin-inline: auto;
-  }
-
-  .pc-publicar {
-    left: 0.00%;
-    top: 0.00%;
-    width: 54.64%;
-  }
-
-  .pc-links {
-    left: 35.52%;
-    top: 12.86%;
-    width: 60.11%;
-  }
-
-  .pc-candidatos {
-    left: 0.00%;
-    top: 41.43%;
-    width: 81.97%;
-  }
-
-  .pc-origens {
-    left: 35.52%;
-    top: 67.14%;
-    width: 60.11%;
-  }
-
-  .pc-funil {
-    left: 0.00%;
-    top: 75.71%;
-    width: 54.64%;
-  }
-
-  .pc-selo {
-    font-size: 0.8rem;
-    padding: 5px 12px 5px 5px;
-  }
-
-  .pc-selo > span {
-    width: 28px;
-    height: 28px;
-  }
-
-  .pc-selo svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  .pc-selo-link,
-  .pc-selo-zap,
-  .pc-selo-met {
-    left: auto;
-    right: 4.4%;
-  }
-
-  .pc-selo-link {
-    top: 7.1%;
-  }
-
-  .pc-selo-zap {
-    top: 42.9%;
-  }
-
-  .pc-selo-met {
-    top: 93.6%;
-  }
 }
