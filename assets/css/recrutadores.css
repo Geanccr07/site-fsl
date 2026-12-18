@@ -386,6 +386,70 @@
   text-align: right;
 }
 
+.rp-recurso-largo {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding-bottom: 1rem;
+}
+
+.rp-recurso-largo h3 {
+  margin-top: 0;
+}
+
+.rp-recurso p a {
+  color: var(--rp-branco);
+}
+
+.il-portal {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.il-portal span {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: var(--rp-painel-2);
+}
+
+.il-portal i {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--o);
+}
+
+.il-portal em {
+  height: 7px;
+  width: 55%;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.il-portal .il-portal-busca {
+  background: var(--rp-branco);
+  padding: 0.3rem 0.3rem 0.3rem 0.7rem;
+}
+
+.il-portal-busca i {
+  flex: 1;
+  height: 7px;
+  background: #D5DBDF;
+}
+
+.il-portal-busca b {
+  background: var(--rp-laranja);
+  color: var(--rp-branco);
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+}
+
 .il-equipe {
   display: grid;
   gap: 0.45rem;
@@ -1001,6 +1065,16 @@
 
   .rp-recurso {
     scroll-snap-align: start;
+  }
+
+  .rp-recurso-largo {
+    grid-column: auto;
+    display: block;
+    padding-bottom: 1.6rem;
+  }
+
+  .rp-recurso-largo h3 {
+    margin-top: 1.3rem;
   }
 
   .rp-ilustra {

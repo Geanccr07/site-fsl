@@ -2814,3 +2814,42 @@ form button:hover {
   }
 
 }
+
+.vagas-chamada {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.vagas-chamada-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.vagas-chamada h2 {
+  margin-bottom: 0.5rem;
+}
+
+.vagas-chamada p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--gray-text);
+  max-width: 640px;
+}
+
+.vagas-chamada .btn-primary {
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .vagas-chamada-conteudo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .vagas-chamada h2 {
+    font-size: 2rem;
+  }
+}
