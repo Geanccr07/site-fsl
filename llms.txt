@@ -7,7 +7,7 @@
 - [Home](https://firststeplab.com.br/): apresentação da comunidade e formulário de entrada, com conteúdo segmentado pela fase da busca de emprego do visitante.
 - [Sobre](https://firststeplab.com.br/sobre): história da First Step Lab e dos fundadores, Gean Carlos e Nathani Taís.
 - [First Step Lab para Recrutadores](https://firststeplab.com.br/recrutadores/): ATS brasileiro (sistema de recrutamento e seleção) para empresas, consultorias de RH e recrutadores autônomos, inclusive sem CNPJ, publicarem vagas, receberem candidaturas de qualquer canal e fazerem a triagem dos candidatos. Plano Grátis sem prazo, com vagas e candidatos ilimitados, kanban de triagem, link público da vaga e métricas. Plano Pro por R$ 89,90 por mês, sem fidelidade e com teste de 10 dias sem cartão de crédito: até 5 acessos para a equipe, página de carreiras, e-mails por etapa e a Stela, assistente de IA que escreve a vaga e classifica os candidatos pelos critérios definidos pelo recrutador.
-- [Vagas abertas](https://hub.firststeplab.com.br/vagas-abertas): portal público e gratuito com vagas de empresas, consultorias de RH e recrutadores que usam a First Step Lab para Recrutadores. Busca por cargo ou empresa, filtros por modalidade, contrato, área e estado, e candidatura sem criar conta.
+- [Portal de vagas](https://hub.firststeplab.com.br/vagas-abertas): portal público e gratuito com vagas de empresas, consultorias de RH e recrutadores que usam a First Step Lab para Recrutadores. Busca por cargo ou empresa, filtros por modalidade, contrato, área e estado, e candidatura sem criar conta.
 
 ## Blog
 

@@ -2816,8 +2816,13 @@ form button:hover {
 }
 
 .vagas-chamada {
-  padding-top: 3.5rem;
-  padding-bottom: 3.5rem;
+  padding-top: 0;
+  padding-bottom: 4rem;
+}
+
+.vagas-chamada-conteudo {
+  border-top: 1px solid #ececec;
+  padding-top: 4rem;
 }
 
 .vagas-chamada-conteudo {
