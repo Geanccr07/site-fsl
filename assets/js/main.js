@@ -64,6 +64,73 @@ if (whatsappInput) {
   });
 }
 
+const TURNSTILE_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const TURNSTILE_SITE_KEY = TURNSTILE_LOCAL ? "1x00000000000000000000AA" : "0x4AAAAAAG9BNS9285ZurrW4";
+const TURNSTILE_ERRO = "Não conseguimos confirmar o envio. Atualize a página e tente de novo.";
+let turnstileScript = null;
+
+function carregarTurnstile() {
+  if (window.turnstile) return Promise.resolve();
+  if (!turnstileScript) {
+    turnstileScript = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.onload = () => (window.turnstile ? resolve() : reject(new Error("turnstile")));
+      script.onerror = () => {
+        turnstileScript = null;
+        script.remove();
+        reject(new Error("turnstile"));
+      };
+      document.head.appendChild(script);
+    });
+  }
+  return turnstileScript;
+}
+
+async function obterTokenTurnstile(formulario, botao, action, theme) {
+  await carregarTurnstile();
+  const caixa = document.createElement("div");
+  caixa.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+  formulario.insertBefore(caixa, botao);
+  let widgetId;
+  let limite;
+  try {
+    return await new Promise((resolve, reject) => {
+      const falhar = () => {
+        reject(new Error("turnstile"));
+        return true;
+      };
+      limite = setTimeout(falhar, 120000);
+      widgetId = window.turnstile.render(caixa, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action,
+        theme,
+        language: "pt-br",
+        size: botao.offsetWidth < 300 ? "compact" : "flexible",
+        appearance: "interaction-only",
+        retry: "never",
+        callback: resolve,
+        "error-callback": falhar,
+        "timeout-callback": falhar,
+        "unsupported-callback": falhar,
+        "before-interactive-callback": () => {
+          caixa.style.cssText = "grid-column:1/-1;margin-top:1rem";
+          caixa.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    });
+  } finally {
+    clearTimeout(limite);
+    if (widgetId) window.turnstile.remove(widgetId);
+    caixa.remove();
+  }
+}
+
+[form, document.getElementById("mentorForm")].forEach((formulario) => {
+  formulario?.addEventListener("focusin", () => carregarTurnstile().catch(() => {}), { once: true });
+});
+
 /* =====================
    SUBMIT E CONFIRMAÇÃO
 ===================== */
@@ -93,6 +160,15 @@ if (form) {
     // Trava o botão para evitar cliques duplicados
     submitBtn.disabled = true;
     submitBtn.innerText = "Enviando...";
+
+    let turnstile_token;
+    try {
+      turnstile_token = await obterTokenTurnstile(form, submitBtn, "home", "dark");
+    } catch {
+      submitBtn.disabled = false;
+      submitBtn.innerText = "Acessar comunidade";
+      return showError(null, TURNSTILE_ERRO);
+    }
 
     try {
       // Dispara o evento de submit no dataLayer antes do envio
@@ -128,7 +204,8 @@ if (form) {
           utm_source,
           utm_medium,
           utm_campaign,
-          referer
+          referer,
+          turnstile_token
         })
       });
 
@@ -250,6 +327,15 @@ if (mentorForm) {
     mentorSubmitBtn.disabled = true;
     mentorSubmitBtn.innerText = "Enviando...";
 
+    let turnstile_token;
+    try {
+      turnstile_token = await obterTokenTurnstile(mentorForm, mentorSubmitBtn, "mentor", "light");
+    } catch {
+      mentorSubmitBtn.disabled = false;
+      mentorSubmitBtn.innerText = "Enviar inscrição";
+      return mentorShowError(null, TURNSTILE_ERRO);
+    }
+
     try {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
@@ -275,7 +361,8 @@ if (mentorForm) {
           mensagem,
           utm_source: mentorParams.get("utm_source") || "",
           utm_medium: mentorParams.get("utm_medium") || "",
-          utm_campaign: mentorParams.get("utm_campaign") || ""
+          utm_campaign: mentorParams.get("utm_campaign") || "",
+          turnstile_token
         })
       });
 
