@@ -4,6 +4,8 @@
 
   const janela = document.createElement("dialog");
   janela.className = "aj-zoom";
+  janela.tabIndex = -1;
+  janela.autofocus = true;
   janela.setAttribute("aria-label", "Imagem ampliada");
   const fechar = document.createElement("button");
   fechar.type = "button";
@@ -12,11 +14,43 @@
   area.className = "aj-zoom-area";
   const imagem = document.createElement("img");
   area.append(imagem);
-  janela.append(fechar, area);
+  const dica = document.createElement("p");
+  dica.className = "aj-zoom-dica";
+  janela.append(dica, fechar, area);
   document.body.append(janela);
 
   fechar.addEventListener("click", () => janela.close());
-  area.addEventListener("click", () => janela.close());
+  area.addEventListener("click", (evento) => {
+    if (evento.target !== imagem) janela.close();
+  });
+
+  const verbo = matchMedia("(pointer: coarse)").matches ? "Toque" : "Clique";
+  const cabeMais = () => imagem.naturalWidth > imagem.clientWidth * 1.15;
+  const inteira = () => {
+    imagem.style.width = "";
+    imagem.style.maxWidth = "";
+    const pode = cabeMais();
+    imagem.style.cursor = pode ? "zoom-in" : "default";
+    dica.textContent = pode ? verbo + " na imagem pra aproximar" : "";
+  };
+
+  imagem.addEventListener("load", inteira);
+  imagem.addEventListener("click", (evento) => {
+    if (imagem.style.width) {
+      inteira();
+      return;
+    }
+    if (!cabeMais()) return;
+    const antes = imagem.getBoundingClientRect();
+    const x = (evento.clientX - antes.left) / antes.width;
+    const y = (evento.clientY - antes.top) / antes.height;
+    imagem.style.maxWidth = "none";
+    imagem.style.width = Math.min(imagem.naturalWidth, Math.round(antes.width * 2.6)) + "px";
+    imagem.style.cursor = "zoom-out";
+    dica.textContent = verbo + " de novo pra ver inteira";
+    const depois = imagem.getBoundingClientRect();
+    area.scrollBy(depois.left + depois.width * x - area.clientWidth / 2, depois.top + depois.height * y - area.clientHeight / 2);
+  });
 
   links.forEach((link) => {
     link.addEventListener("click", (evento) => {
@@ -25,8 +59,8 @@
       const origem = link.querySelector("img");
       imagem.src = link.href;
       imagem.alt = origem.alt;
-      imagem.classList.toggle("aj-larga", Number(origem.getAttribute("width")) > 1500);
       janela.showModal();
+      inteira();
       area.scrollTo(0, 0);
     });
   });
