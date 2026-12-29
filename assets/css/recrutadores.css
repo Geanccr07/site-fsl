@@ -32,6 +32,136 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
+.page-recrutadores header.is-hidden {
+  transform: none;
+}
+
+.page-recrutadores .rp-secao {
+  scroll-margin-top: 2.75rem;
+}
+
+.page-recrutadores header:has(.rp-topo) {
+  padding: 1rem 0;
+}
+
+header .rp-topo {
+  justify-content: flex-start;
+  gap: 1.75rem;
+}
+
+.rp-topo-links {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: 1.5rem;
+}
+
+.rp-topo-entrar {
+  margin-left: auto;
+}
+
+.page-recrutadores header .rp-topo-cta {
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--orange-deep), var(--orange-main));
+  color: var(--rp-branco);
+  font-weight: 600;
+  transition: box-shadow 0.2s ease;
+}
+
+.page-recrutadores header .rp-topo-cta:hover {
+  color: var(--rp-branco);
+  box-shadow: 0 8px 22px rgba(255, 90, 0, 0.35);
+}
+
+header .rp-topo-cta::after {
+  content: none;
+}
+
+.page-recrutadores header a:focus-visible,
+.page-recrutadores .menu-toggle:focus-visible {
+  outline: 3px solid var(--rp-azul);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.page-recrutadores header .rp-topo-cta:focus-visible {
+  border-radius: 999px;
+}
+
+.tem-menu-lateral header .rp-topo > a.rp-topo-entrar,
+.tem-menu-lateral header .rp-topo > a.rp-topo-cta {
+  display: block;
+}
+
+.tem-menu-lateral .rp-topo .menu-toggle,
+.menu-lateral .rp-topo-cta {
+  display: none;
+}
+
+.menu-lateral .rp-topo-entrar {
+  margin: 0.75rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-light);
+}
+
+@media (max-width: 1000px) {
+  .tem-menu-lateral .rp-topo-links,
+  .tem-menu-lateral header .rp-topo > a.rp-topo-entrar {
+    display: none;
+  }
+
+  .tem-menu-lateral header .rp-topo > a.rp-topo-cta {
+    margin-left: auto;
+  }
+
+  .tem-menu-lateral .rp-topo .menu-toggle {
+    display: inline-flex;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .page-recrutadores header .rp-topo {
+    gap: 0.6rem;
+  }
+
+  .page-recrutadores .rp-topo .header-logo img {
+    height: 34px;
+  }
+
+  .page-recrutadores header .rp-topo-cta {
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .rp-topo-cta span {
+    display: none;
+  }
+
+  .rp-topo .menu-toggle {
+    gap: 0;
+    padding: 0.7rem;
+    margin-right: -0.7rem;
+    font-size: 0;
+  }
+
+  .rp-topo .menu-toggle svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 370px) {
+  .page-recrutadores .rp-topo .header-logo img {
+    height: 27px;
+  }
+
+  .page-recrutadores header .rp-topo-cta {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.82rem;
+  }
+}
+
 .rp-hero {
   position: relative;
   padding: 5.5rem 0 0;
