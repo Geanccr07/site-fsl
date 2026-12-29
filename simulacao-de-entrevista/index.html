@@ -2,12 +2,7 @@
 <html lang="pt-BR">
 <head>
 
-  <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KJ29QPMR');</script>
+  <script src="/assets/privacidade/privacidade.js?v=1.0" data-gtm="GTM-KJ29QPMR" defer></script>
 
   <meta charset="UTF-8">
   <title>Simulação de Entrevista Gratuita | First Step Lab</title>
@@ -50,10 +45,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
     }
 
-    .calendly-inline-widget {
-      width: 100%;
+    .agenda p {
+      max-width: 460px;
+      margin: 0 auto 24px;
+      color: var(--gray-text);
+    }
+
+    .agenda button {
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .agenda [role="alert"] {
+      margin-top: 24px;
+    }
+
+    .agenda-quadro {
       min-width: 320px;
-      height: 800px;
+      height: 700px;
     }
   </style>
 
@@ -61,9 +71,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <body>
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ29QPMR"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header>
   <nav class="container">
@@ -80,10 +87,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="mentoria-container">
   <h1>Agende sua simulação de entrevista gratuita</h1>
 
-<!-- Widget em linha do Calendly - início -->
-<div class="calendly-inline-widget" data-url="https://calendly.com/priscila-firststeplab/simulacao-entrevista-fsl" style="min-width:320px;height:700px;"></div>
-<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-<!-- Widget em linha do Calendly - fim -->
+<div class="agenda" data-calendly="https://calendly.com/priscila-firststeplab/simulacao-entrevista-fsl">
+    <p>Os horários aparecem pelo Calendly, que usa cookies próprios e recebe os dados que você preencher.</p>
+    <button type="button" class="btn-primary">Ver horários</button>
+    <p role="alert" hidden>Os horários não carregaram. <a href="https://calendly.com/priscila-firststeplab/simulacao-entrevista-fsl" target="_blank" rel="noopener">Abra a agenda no Calendly</a>.</p>
+  </div>
 
 </section>
 
@@ -119,11 +127,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-legal">
       <a href="/politica-de-privacidade/">Privacidade</a>
       <a href="/termos-de-uso/">Termos de Uso</a>
+      <a href="/politica-de-privacidade/#cookies" data-abrir-cookies>Cookies</a>
     </div>
   </div>
 </footer>
 
 <script src="/assets/js/menu.js?v=1.0" defer></script>
-  <script src="/assets/js/origem.js?v=1.0" defer></script>
+  <script src="/assets/js/agendar.js?v=1.0" defer></script>
+  <script src="/assets/js/origem.js?v=1.1" defer></script>
 </body>
 </html>
