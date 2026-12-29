@@ -45,6 +45,7 @@
 }
 
 header .rp-topo {
+  max-width: 1328px;
   justify-content: flex-start;
   gap: 1.75rem;
 }
