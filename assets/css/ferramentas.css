@@ -1650,18 +1650,18 @@
 
   .fr-saida .fr-papel {
     --doc-lado: 18mm;
-    padding: 13mm 18mm;
+    padding: 9mm 18mm;
     border-radius: 0;
     overflow: visible;
-    font-size: 11pt;
+    font-size: 10.5pt;
     print-color-adjust: exact;
     box-decoration-break: clone;
   }
 
   .fr-saida .fr-doc-faixa {
-    margin-top: -13mm;
+    margin-top: -9mm;
     margin-bottom: 1.2rem;
-    padding-block: 12mm 8mm;
+    padding-block: 11mm 7mm;
   }
 
   .fr-saida .fr-doc-capa {
