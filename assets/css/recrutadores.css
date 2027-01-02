@@ -52,12 +52,157 @@ header .rp-topo {
 
 .rp-topo-links {
   display: flex;
+  align-items: center;
   gap: 1.75rem;
   margin-left: 1.5rem;
 }
 
 .rp-topo-entrar {
   margin-left: auto;
+}
+
+.rp-menu {
+  position: relative;
+  display: flex;
+}
+
+.rp-menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rp-menu button:hover,
+.rp-menu.is-aberto button,
+.rp-menu:has(a.active) button {
+  color: var(--rp-laranja);
+}
+
+.rp-menu button:focus-visible {
+  outline: 3px solid var(--rp-azul);
+  outline-offset: 4px;
+}
+
+.rp-menu button svg {
+  width: 0.8rem;
+  transition: transform 0.2s ease;
+}
+
+.rp-menu.is-aberto button svg {
+  transform: rotate(180deg);
+}
+
+.rp-menu-painel {
+  position: absolute;
+  top: 100%;
+  left: -1.25rem;
+  padding-top: 1.15rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease, visibility 0.15s;
+}
+
+.rp-menu.is-aberto .rp-menu-painel {
+  visibility: visible;
+  opacity: 1;
+}
+
+.rp-menu-painel ul {
+  display: grid;
+  width: 19rem;
+  margin: 0;
+  padding: 0.6rem;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: var(--rp-painel);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+
+.rp-menu-varias ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 38rem;
+}
+
+.page-recrutadores header .rp-menu-painel a {
+  display: block;
+  padding: 0.7rem 0.8rem;
+  border-radius: 4px;
+  color: var(--rp-texto);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.page-recrutadores header .rp-menu-painel a::after {
+  content: none;
+}
+
+.page-recrutadores header .rp-menu-painel a:hover,
+.page-recrutadores header .rp-menu-painel a:focus-visible {
+  background: var(--rp-painel-2);
+}
+
+.rp-menu-painel strong {
+  display: block;
+  color: var(--rp-branco);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.page-recrutadores header .rp-menu-painel a.active strong {
+  color: var(--rp-laranja);
+}
+
+.menu-grupo summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  color: var(--gray-text);
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu-grupo summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-grupo summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.3rem;
+  border: solid currentColor;
+  border-width: 0 1.8px 1.8px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.menu-grupo[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.menu-grupo a {
+  display: block;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--border-light);
+}
+
+.menu-lateral .menu-grupo a {
+  padding-left: 0.9rem;
+  font-size: 1rem;
 }
 
 .page-recrutadores header .rp-topo-cta {
@@ -105,7 +250,7 @@ header .rp-topo-cta::after {
   border-top: 1px solid var(--border-light);
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1140px) {
   .tem-menu-lateral .rp-topo-links,
   .tem-menu-lateral header .rp-topo > a.rp-topo-entrar {
     display: none;
